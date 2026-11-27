@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090812">
+<title>GIFTORA — Cases</title>
+<style>
+:root{--bg:#090812;--panel:#141126;--panel2:#1b1633;--purple:#8b5cf6;--cyan:#43d9ff;--muted:#a9a2c4;--line:#30274c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#302052 0,#100d1c 38%,var(--bg) 75%);color:#fff;font-family:Inter,system-ui,Arial,sans-serif;min-height:100vh}
+.wrap{max-width:520px;margin:auto;padding:18px 15px 90px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.logo{font-size:25px;font-weight:950;letter-spacing:2px;background:linear-gradient(90deg,#b58aff,var(--cyan));color:transparent;background-clip:text}
+.balance{background:#1b1730;border:1px solid #49366c;border-radius:14px;padding:9px 12px;font-weight:800;color:#d9caff}
+h1{font-size:25px;margin:8px 0 5px}.sub{color:var(--muted);font-size:13px;margin:0 0 18px}
+.notice{font-size:11px;color:#bdb4d9;background:#171329;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:18px}
+.cases{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.case{background:linear-gradient(145deg,#211a3b,#121020);border:1px solid #352951;border-radius:18px;padding:15px 12px;text-align:center;box-shadow:0 10px 30px #0003}
+.art{height:90px;display:grid;place-items:center;font-size:48px;text-shadow:0 0 25px #a66cff}
+.case h3{font-size:14px;margin:4px 0}.price{color:#d7c5ff;font-size:13px;margin:6px 0 11px}
+button{border:0;border-radius:12px;padding:11px 14px;font-weight:850;color:#100b1d;background:linear-gradient(90deg,#a77aff,#54dcff);cursor:pointer;width:100%}
+button:disabled{opacity:.4;cursor:not-allowed}
+.odds{margin-top:18px;background:#131022;border:1px solid var(--line);border-radius:16px;padding:14px}
+.odds h3{font-size:14px;margin:0 0 10px}.oddsrow{display:flex;justify-content:space-between;font-size:12px;padding:6px 0;color:#d9d3ed;border-bottom:1px solid #28213e}.oddsrow:last-child{border:0}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px}.common{background:#aaa}.rare{background:#43d9ff}.legend{background:#c084fc}
+.rouletteBox{display:none;margin-top:18px;background:#131022;border:1px solid var(--line);border-radius:16px;padding:14px;overflow:hidden}
+.rouletteBox h3{margin:0 0 12px;font-size:15px}.track{height:90px;display:flex;align-items:center;gap:8px;overflow:hidden;position:relative;border-radius:12px;background:#0b0914;padding:8px}
+.track:after{content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+.prize{min-width:76px;height:68px;border:1px solid #3a3152;border-radius:10px;background:#211b36;display:grid;place-items:center;font-size:28px}
+.prize small{font-size:9px;color:#c7bfdc}.result{text-align:center;margin-top:12px;font-weight:800;color:#d9caff;min-height:22px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#100d1df2;border-top:1px solid #30274c;display:flex;justify-content:center;gap:45px;padding:12px}
+.nav button{width:auto;background:transparent;color:#c8bfdc;padding:5px 12px}.nav button.active{color:var(--cyan)}
+.page{display:none}.page.active{display:block}.empty{color:var(--muted);text-align:center;padding:35px 10px}
+.item{background:#1b1630;border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;display:flex;justify-content:space-between}
+.small{font-size:11px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><div class="logo">GIFTORA</div><div class="balance">💎 <span id="coins">1000</span> FC</div></div>
+ <section id="home" class="page active">
+  <h1>Открывай кейсы</h1><p class="sub">Крути рулетку и собирай коллекцию</p>
+  <div class="notice">ДЕМО-ВЕРСИЯ: FC и предметы виртуальные, не имеют денежной стоимости. Реальные подарки и платежи пока не подключены.</div>
+  <div class="cases">
+   <div class="case"><div class="art">🎁</div><h3>Purple Gift</h3><div class="price">100 FC</div><button onclick="openCase(0)">Открыть</button></div>
+   <div class="case"><div class="art">💎</div><h3>Diamond Box</h3><div class="price">250 FC</div><button onclick="openCase(1)">Открыть</button></div>
+   <div class="case"><div class="art">🌌</div><h3>Galaxy Case</h3><div class="price">500 FC</div><button onclick="openCase(2)">Открыть</button></div>
+   <div class="case"><div class="art">🪄</div><h3>Mystery Case</h3><div class="price">350 FC</div><button onclick="openCase(3)">Открыть</button></div>
+  </div>
+  <div class="odds"><h3>Шансы выпадения</h3>
+   <div class="oddsrow"><span><i class="dot common"></i>Обычный</span><b>70%</b></div>
+   <div class="oddsrow"><span><i class="dot rare"></i>Редкий</span><b>25%</b></div>
+   <div class="oddsrow"><span><i class="dot legend"></i>Легендарный</span><b>5%</b></div>
+   <p class="small">Одинаковые базовые шансы указаны для каждого демо-кейса. Выпадение определяется случайно в этом браузере.</p>
+  </div>
+  <div class="rouletteBox" id="roulette"><h3>Рулетка</h3><div class="track" id="track"></div><div class="result" id="result">Крутим...</div></div>
+ </section>
+ <section id="inventory" class="page"><h1>Инвентарь</h1><p class="sub">Твои выигранные предметы</p><div id="items"></div></section>
+ <section id="profile" class="page"><h1>Профиль</h1><p class="sub">Твой демо-аккаунт GIFTORA</p><div class="odds"><div class="oddsrow"><span>Баланс</span><b id="profileCoins">1000 FC</b></div><div class="oddsrow"><span>Открыто кейсов</span><b id="opened">0</b></div><div class="oddsrow"><span>Предметов</span><b id="count">0</b></div></div><p class="small">Пока данные хранятся только в памяти браузера на этом устройстве.</p></section>
+</div>
+<div class="nav"><button class="active" onclick="showPage('home',this)">Кейсы</button><button onclick="showPage('inventory',this)">Инвентарь</button><button onclick="showPage('profile',this)">Профиль</button></div>
+<script>
+const cases=[{price:100},{price:250},{price:500},{price:350}];
+const prizes=[
+ {name:'Rose',emoji:'🌹',rarity:'Обычный',weight:70},
+ {name:'Teddy Bear',emoji:'🧸',rarity:'Обычный',weight:70},
+ {name:'Diamond Gift',emoji:'💎',rarity:'Редкий',weight:25},
+ {name:'Star Gift',emoji:'⭐',rarity:'Редкий',weight:25},
+ {name:'Golden Trophy',emoji:'🏆',rarity:'Легендарный',weight:5},
+ {name:'Galaxy Crown',emoji:'👑',rarity:'Легендарный',weight:5}
+];
+let coins=Number(localStorage.getItem('giftoraCoins')||1000), inventory=JSON.parse(localStorage.getItem('giftoraInventory')||'[]'), opened=Number(localStorage.getItem('giftoraOpened')||0), busy=false;
+function save(){localStorage.setItem('giftoraCoins',coins);localStorage.setItem('giftoraInventory',JSON.stringify(inventory));localStorage.setItem('giftoraOpened',opened);render();}
+function render(){document.getElementById('coins').textContent=coins;document.getElementById('profileCoins').textContent=coins+' FC';document.getElementById('opened').textContent=opened;document.getElementById('count').textContent=inventory.length;document.getElementById('items').innerHTML=inventory.length?inventory.slice().reverse().map(x=>`<div class="item"><span>${x.emoji} ${x.name}</span><span class="small">${x.rarity}</span></div>`).join(''):'<div class="empty">Пока пусто. Открой первый кейс ✨</div>';}
+function showPage(id,btn){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));btn.classList.add('active');render();}
+function pick(){let r=Math.random()*100;if(r<5)return prizes[4+Math.floor(Math.random()*2)];if(r<30)return prizes[2+Math.floor(Math.random()*2)];return prizes[Math.floor(Math.random()*2)];}
+function openCase(i){if(busy)return;let price=cases[i].price;if(coins<price){alert('Не хватает FC монет!');return;}coins-=price;busy=true;save();let box=document.getElementById('roulette');box.style.display='block';let track=document.getElementById('track'),result=document.getElementById('result');track.innerHTML='';result.textContent='Крутим...';let win=pick();let sequence=[];for(let n=0;n<13;n++)sequence.push(prizes[Math.floor(Math.random()*prizes.length)]);sequence[10]=win;sequence.forEach(p=>{let el=document.createElement('div');el.className='prize';el.innerHTML=`${p.emoji}<small>${p.name}</small>`;track.appendChild(el);});track.scrollTo({left:track.scrollWidth,behavior:'smooth'});setTimeout(()=>{inventory.push(win);opened++;result.textContent=`Выпало: ${win.emoji} ${win.name} — ${win.rarity}!`;busy=false;save();},1900);}
+render();
+</script>
+</body></html>
