@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#181b3a"><title>GIFTORA</title>
+<style>
+:root{--bg:#08070d;--panel:#11101b;--panel2:#191627;--line:#29263b;--purple:#a56bff;--cyan:#69e6ff;--muted:#928da5;--gold:#ffd27a;--green:#9dffcf}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -18%,#3a1a69 0,#171024 35%,#09080f 72%);color:#f8f6ff;font-family:Inter,system-ui,-apple-system,Arial,sans-serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(to bottom,black,transparent 75%)}
+.app{position:relative;max-width:560px;margin:auto;padding:13px 13px 105px}
+.top{display:flex;align-items:center;justify-content:space-between;margin:2px 0 17px;padding:10px 2px}
+.logo{font-weight:1000;font-size:26px;letter-spacing:2.5px;background:linear-gradient(100deg,#fff 5%,#c79aff 48%,#64e5ff 100%);background-clip:text;color:transparent;text-shadow:0 0 28px #a56bff44}
+.bal{background:linear-gradient(120deg,#211632,#151b2b);border:1px solid #7652a4;padding:10px 14px;border-radius:13px;font-weight:950;color:#f1e8ff;box-shadow:0 0 20px #8c4fff22,inset 0 1px #ffffff18}
+h1{font-size:27px;line-height:1.1;letter-spacing:-.7px;margin:0 0 6px;font-weight:950}
+h2{font-size:22px;letter-spacing:-.4px}
+.sub{font-size:13px;color:#aaa3bd;margin:0 0 17px}
+.notice{background:#171321;border:1px solid #40304e;color:#bdb4cc;padding:10px 12px;border-radius:12px;font-size:10px;line-height:1.5;margin-bottom:16px}
+.page{display:none}.page.active{display:block}
+.page.active>h1:after{content:"";display:block;width:44px;height:3px;border-radius:4px;margin-top:10px;background:linear-gradient(90deg,var(--purple),var(--cyan));box-shadow:0 0 12px #a56bff88}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{position:relative;overflow:hidden;background:linear-gradient(145deg,#211a31 0%,#12111d 65%,#10121c 100%);border:1px solid #393149;border-radius:18px;padding:12px;min-width:0;box-shadow:0 9px 24px #0005;transition:transform .2s,border-color .2s,box-shadow .2s}
+.card:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,#b66dff,#6ceaff,transparent);opacity:.75}
+.card:after{content:"";position:absolute;width:120px;height:120px;right:-55px;top:-65px;border-radius:50%;background:#a45cff22;filter:blur(25px);pointer-events:none}
+.case{text-align:center}
+.art{position:relative;font-size:51px;height:94px;display:grid;place-items:center;margin:-1px -2px 7px;border-radius:13px;background:radial-gradient(ellipse at 50% 72%,#7541b344,transparent 65%),linear-gradient(145deg,#302044,#171522);filter:drop-shadow(0 5px 13px #9b5cff55)}
+h3{font-size:14px;margin:7px 0 3px;font-weight:900;letter-spacing:.1px}
+.muted{color:var(--muted);font-size:12px}
+.price{color:#e5d5ff;font-weight:950;font-size:13px;margin:8px 0 11px}
+button{border:1px solid #bd8cff55;border-radius:12px;padding:12px 13px;width:100%;font-weight:950;color:#fff;background:linear-gradient(105deg,#8748e9,#6235b7 55%,#287e9b);box-shadow:0 5px 17px #6c37c944,inset 0 1px #ffffff30;cursor:pointer;transition:filter .15s,transform .15s}
+button:active{transform:scale(.98);filter:brightness(1.16)}
+button:disabled{opacity:.4}
+button.secondary{background:linear-gradient(120deg,#282237,#1b1a29);color:#e7dcff;border:1px solid #484058;box-shadow:none}
+button.gold{background:linear-gradient(100deg,#ffd77e,#ff9f67);color:#281708}
+.section{margin:18px 0 10px;font-size:16px;font-weight:900}
+.panel{background:linear-gradient(145deg,#171421,#100f19);border:1px solid #302b3e;border-radius:17px;padding:14px;margin:13px 0;box-shadow:0 8px 24px #0003}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #292536;font-size:13px}.row:last-child{border:0}
+.tag{font-size:9px;font-weight:900;letter-spacing:.7px;padding:5px 8px;border-radius:7px;background:#38244e;color:#e4caff;border:1px solid #7148a0}
+.nav{position:fixed;z-index:5;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(5,1fr);gap:3px;background:#0d0b14f5;backdrop-filter:blur(18px);border-top:1px solid #30273f;padding:8px max(5px,calc((100vw - 550px)/2)) calc(8px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px #0006}
+.nav button{background:transparent;border:0;box-shadow:none;color:#8f899e;padding:7px 2px;font-size:10px;border-radius:10px}
+.nav button.active{color:#fff;background:linear-gradient(145deg,#392452,#211d35);box-shadow:inset 0 0 0 1px #7651a0,0 0 17px #8549d833}
+.case-detail-art{font-size:88px;text-align:center;padding:22px 0;filter:drop-shadow(0 0 24px #a56bff99)}
+.track{height:100px;overflow:hidden;background:linear-gradient(90deg,#0a0910,#171322,#0a0910);border:1px solid #393149;border-radius:13px;padding:8px;position:relative}
+.track:after{content:"";position:absolute;top:0;bottom:0;left:50%;width:3px;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+.reel{height:100%;width:max-content;display:flex;gap:8px;align-items:center;transform:translate3d(0,0,0);will-change:transform}
+.reel.spinning{transition:transform 3.2s cubic-bezier(.08,.72,.12,1)}
+.tile{height:74px;min-width:78px;border:1px solid #514265;border-radius:11px;background:linear-gradient(145deg,#292039,#15131f);display:grid;place-items:center;font-size:28px;box-shadow:inset 0 1px #ffffff15}
+.tile small{font-size:9px;color:#d5c9e9}
+.result{text-align:center;color:#e2d0ff;font-weight:900;min-height:22px;margin-top:11px}
+.track.spinning{box-shadow:0 0 24px #54ddff44;border-color:#54ddff}
+.upgrade-stage{min-height:130px;display:grid;place-items:center;margin:10px 0;background:radial-gradient(ellipse,#41235b,#100e18 68%);border:1px solid #403052;border-radius:15px}
+.upgrade-icon{font-size:58px;filter:drop-shadow(0 0 13px #a56bff);transform:scale(1);transition:transform .25s,filter .25s}
+.upgrade-stage.animating .upgrade-icon{animation:upgradePulse .32s infinite alternate}
+@keyframes upgradePulse{from{transform:scale(.88) rotate(-7deg);filter:drop-shadow(0 0 5px #9b5cff)}to{transform:scale(1.16) rotate(7deg);filter:drop-shadow(0 0 22px #54ddff)}}
+.item{display:flex;justify-content:space-between;align-items:center;background:#1b1728;border:1px solid #3b324d;padding:11px;border-radius:12px;margin:7px 0;font-size:13px}
+.item button{width:auto;padding:7px 9px;font-size:11px}
+.empty{text-align:center;color:var(--muted);padding:25px 8px}
+input{width:100%;background:#0e0c15;color:white;border:1px solid #49375f;border-radius:10px;padding:12px;font-size:14px;margin:7px 0 10px}
+.wheel{width:220px;height:220px;border-radius:50%;margin:12px auto 17px;border:9px solid #493064;background:conic-gradient(#a95dff 0 45deg,#26203b 45deg 90deg,#51d9ff 90deg 135deg,#26203b 135deg 180deg,#a95dff 180deg 225deg,#26203b 225deg 270deg,#51d9ff 270deg 315deg,#26203b 315deg);display:grid;place-items:center;box-shadow:0 0 32px #8e4fff66,inset 0 0 18px #0008;font-size:44px;transition:transform 3s cubic-bezier(.1,.75,.15,1)}
+small{color:var(--muted)}.full{grid-column:1/-1}
+#caseDetail .panel{background:#100e18}
+#detailOpenButton{margin-top:5px;padding:14px}
+@media(max-width:380px){.app{padding-left:10px;padding-right:10px}.grid{gap:9px}.card{padding:10px}.art{height:82px;font-size:45px}}
+
+/* GIFTORA DESIGN 2 — bright, clean, mobile-first */
+:root{--bg:#11152b;--panel:#1c2140;--panel2:#252b50;--line:#343c68;--purple:#a98bff;--cyan:#66d9ff;--muted:#b5bddb;--gold:#ffd477}
+body{background:linear-gradient(180deg,#181b3a 0%,#29204b 42%,#151a34 100%);color:#fff}
+body:before{opacity:.07;background-size:42px 42px}
+.app{max-width:560px;padding-top:10px}
+.top{margin-bottom:10px}
+.logo{background:linear-gradient(90deg,#fff,#b9d9ff 52%,#ffc4e4);background-clip:text;color:transparent;text-shadow:none}
+.bal{background:#252c50;border:1px solid #53649b;box-shadow:none;border-radius:22px}
+h1{font-size:25px}
+.sub{color:#c1c6e2}
+.page.active>h1:after{background:linear-gradient(90deg,#ff8ec7,#70dfff);box-shadow:none}
+.card{background:#202747;border:1px solid #3b4b7a;border-radius:17px;box-shadow:0 5px 14px #080d2440}
+.card:before{height:3px;background:linear-gradient(90deg,#ff8dc6,#7b9bff,#6de1ef);opacity:1}
+.card:after{display:none}
+.art{background:linear-gradient(145deg,#354a86,#3a2c69);filter:none;border-radius:13px}
+.price{color:#aee9ff}
+button{background:linear-gradient(100deg,#7b8fff,#9d72ee);border:0;box-shadow:none;border-radius:12px}
+button:active{filter:brightness(1.12)}
+button.secondary{background:#313a60;color:#fff;border:1px solid #52618e}
+button.gold{background:linear-gradient(100deg,#ffd779,#ff9d91);color:#332342}
+.panel{background:#202747;border:1px solid #3a4774;border-radius:16px;box-shadow:none}
+.row{border-color:#354064}
+.tag{background:#354b7e;color:#d8efff;border:0;border-radius:20px}
+.nav{background:#171c35f5;border-top:1px solid #3a456d;box-shadow:0 -5px 18px #080d2440}
+.nav button{color:#aab4d5}
+.nav button.active{color:#fff;background:#344b82;box-shadow:none}
+.case-detail-art{filter:none}
+.track{background:#131a35;border-color:#53618f}
+.tile{background:linear-gradient(145deg,#354779,#252d51);border-color:#53618f;box-shadow:none}
+.track.spinning{box-shadow:0 0 15px #6de1ef55}
+.upgrade-stage{background:linear-gradient(145deg,#354779,#242c50);border-color:#52618e}
+.upgrade-icon{filter:none}
+.upgrade-stage.animating .upgrade-icon{animation:upgradePulse .42s infinite alternate}
+input{background:#151b35;border-color:#4c5d91}
+.wheel{border-color:#53618e;box-shadow:0 0 18px #657bcb55}
+.notice{background:#242a49;border-color:#45517d;color:#cbd2ec}
+#caseDetail .panel{background:#202747}
+
+/* ===== GIFTORA DESIGN 3 ===== */
+:root{
+ --bg:#080d20;--panel:#111a35;--panel2:#182448;--line:#34446f;
+ --purple:#a78bfa;--cyan:#65e6ff;--muted:#aeb9dc;--gold:#ffd783;--green:#8ff5d0;
+}
+html{background:#080d20}
+body{
+ background:
+  radial-gradient(ellipse at 50% 0%,#49318b99 0,transparent 42%),
+  radial-gradient(ellipse at 100% 48%,#124e7180 0,transparent 38%),
+  linear-gradient(180deg,#090d20 0%,#101735 48%,#080d1d 100%);
+ color:#f7f8ff;
+}
+body:before{
+ opacity:.12;background-size:46px 46px;
+ background-image:linear-gradient(#b8c8ff10 1px,transparent 1px),linear-gradient(90deg,#b8c8ff10 1px,transparent 1px);
+}
+body:after{
+ content:"";position:fixed;z-index:0;pointer-events:none;inset:auto 0 0;height:36vh;opacity:.32;
+ background:
+  linear-gradient(180deg,transparent,#070b19 95%),
+  repeating-linear-gradient(90deg,transparent 0 5%,#17244b 5.2% 7.5%,transparent 7.7% 10%),
+  linear-gradient(0deg,#111d3c,#25305b);
+ clip-path:polygon(0 38%,5% 38%,5% 18%,10% 18%,10% 48%,15% 48%,15% 9%,21% 9%,21% 34%,27% 34%,27% 22%,33% 22%,33% 50%,39% 50%,39% 12%,45% 12%,45% 35%,51% 35%,51% 4%,58% 4%,58% 40%,64% 40%,64% 16%,70% 16%,70% 48%,76% 48%,76% 24%,82% 24%,82% 42%,88% 42%,88% 12%,94% 12%,94% 38%,100% 38%,100% 100%,0 100%);
+}
+.app{z-index:1;max-width:590px;padding:12px 14px 112px}
+.top{padding:10px 2px 14px;margin-bottom:12px}
+.logo{font-size:28px;letter-spacing:3px;background:linear-gradient(100deg,#fff 0%,#c8b6ff 42%,#75eaff 100%);background-clip:text;color:transparent;text-shadow:0 0 28px #9b7cff55}
+.bal{border:1px solid #6276b8;background:linear-gradient(135deg,#202d58dd,#171d3ddd);border-radius:14px;box-shadow:0 0 24px #617dff22,inset 0 1px #ffffff20}
+.notice{background:#111b38dd;border:1px solid #3b4e7c;color:#c6d2f2;border-radius:13px}
+h1{font-size:27px;letter-spacing:-.8px}
+.sub{color:#b5c3e8}
+.page.active>h1:after{background:linear-gradient(90deg,#bd8aff,#62e8ff);box-shadow:0 0 18px #8d75ff88}
+.card,.panel{background:linear-gradient(145deg,#1b2850ed,#111a35f2 72%);border:1px solid #405487;border-radius:19px;box-shadow:0 12px 30px #03081770,inset 0 1px #ffffff0d}
+.card{transition:transform .2s,border-color .2s,box-shadow .2s}
+.card:active{transform:translateY(1px) scale(.99)}
+.card:before{height:2px;background:linear-gradient(90deg,transparent,#b58cff,#6beaff,transparent)}
+.art{height:112px;background:radial-gradient(ellipse at 50% 75%,#8b5cff55,transparent 62%),linear-gradient(145deg,#344b83,#20234b);font-size:58px;filter:drop-shadow(0 0 15px #8c78ff55)}
+.price{color:#9feaff}
+button{background:linear-gradient(105deg,#806bff,#6d91ff 58%,#4bc5dc);border:1px solid #a8a5ff55;box-shadow:0 7px 20px #526cff30,inset 0 1px #ffffff35;border-radius:13px}
+button.secondary{background:#26345d;color:#eaf0ff;border:1px solid #50689d}
+button.gold{background:linear-gradient(100deg,#ffe08b,#ffad85);color:#30203a}
+.panel{padding:15px}
+.row{border-color:#34446c}
+.tag{background:#344878;color:#dceaff;border:1px solid #607bb4}
+.nav{background:#0b1128ed;border-top:1px solid #3b4b78;backdrop-filter:blur(20px);box-shadow:0 -10px 35px #02061399}
+.nav button{color:#9eacd2}
+.nav button.active{color:white;background:linear-gradient(145deg,#394c83,#28365f);box-shadow:inset 0 0 0 1px #7288c7,0 0 20px #6c83ff28}
+.track{background:#0c1430;border-color:#53699e}
+.tile{background:linear-gradient(145deg,#2e4072,#172344);border-color:#53699e}
+.upgrade-stage{background:radial-gradient(ellipse,#45508c,#151d3b 70%);border-color:#53699e}
+input{background:#0c1430;border-color:#53699e}
+.wheel{border-color:#687bb6;box-shadow:0 0 30px #6d81ff55,inset 0 0 18px #0008}
+.item{background:#1a2850;border-color:#43598c}
+.rarity-common{color:#c4d0e8}.rarity-rare{color:#70dcff}.rarity-legendary{color:#d7a5ff;text-shadow:0 0 10px #a66bff55}
+.hero3{position:relative;overflow:hidden;border:1px solid #53649b!important;background:radial-gradient(ellipse at 82% 40%,#8a5bff66,transparent 42%),radial-gradient(ellipse at 15% 100%,#31c9e455,transparent 45%),linear-gradient(115deg,#1d2853,#121a38 62%,#102b42)!important}
+.hero3:after{content:"";position:absolute;width:155px;height:155px;right:-35px;top:-45px;border-radius:50%;background:#9b78ff30;filter:blur(28px)}
+.gift-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.gift-mini{min-width:0;text-align:center;padding:10px 5px;border:1px solid #46598b;border-radius:13px;background:linear-gradient(145deg,#273965,#182344)}
+.gift-mini .gift-icon{font-size:29px;display:block;margin-bottom:5px}
+.gift-mini b{display:block;font-size:10px;line-height:1.25}
+.gift-mini small{display:block;font-size:9px;margin-top:4px}
+.sortbar{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+.sortbar button{width:auto;padding:8px 11px;font-size:11px}
+@media(max-width:380px){.app{padding-left:10px;padding-right:10px}.gift-gallery{gap:6px}.gift-mini{padding:8px 3px}}
+
+
+/* DESIGN 3.1 — cleaner premium collection UI */
+.collection-summary{background:linear-gradient(120deg,#1c2b50,#17213d);}
+.sortbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0;}
+.sortbar button{padding:9px 4px;font-size:10px;white-space:nowrap;}
+.collection-emoji{display:inline-grid;place-items:center;width:42px;height:42px;margin-right:8px;border-radius:12px;background:linear-gradient(145deg,#344878,#202d50);font-size:25px;vertical-align:middle;}
+#inventoryPage .item{padding:10px 12px;background:linear-gradient(110deg,#24365f,#1a2749);border-color:#435b91;}
+#inventoryPage .empty{padding:35px 12px;line-height:1.6;}
+#rouletteBox{margin-top:14px;}
+.track{padding:8px 0;border-radius:15px;}
+.track:before,.track:after{z-index:2;pointer-events:none;}
+.track:before{content:"";position:absolute;inset:0 auto 0 0;width:28px;background:linear-gradient(90deg,#0c1430,transparent);}
+.track:after{width:3px;left:50%;transform:translateX(-50%);}
+.tile{flex:0 0 78px;min-width:78px;}
+@media(max-width:380px){.sortbar button{font-size:9px;padding:8px 2px}.collection-emoji{width:38px;height:38px;}}
+
+
+/* ===== GIFTORA DESIGN 3.2 — bright premium theme ===== */
+:root{
+ --bg:#f3f6ff;--panel:#ffffff;--panel2:#edf2ff;--line:#dce4f5;
+ --purple:#7566e8;--cyan:#38a9ce;--muted:#697795;--gold:#d99b2b;--green:#219b78;
+}
+html{background:#f3f6ff}
+body{
+ background:
+  radial-gradient(ellipse at 10% 0%,#e4dcff 0,transparent 38%),
+  radial-gradient(ellipse at 100% 18%,#d9f5ff 0,transparent 34%),
+  linear-gradient(180deg,#f7f8ff 0%,#edf3ff 55%,#f8fbff 100%);
+ color:#202a46;
+}
+body:before{opacity:.32;background-image:linear-gradient(#7184b01a 1px,transparent 1px),linear-gradient(90deg,#7184b01a 1px,transparent 1px)}
+body:after{opacity:.10;filter:saturate(.55)}
+.app{padding-bottom:116px}
+.logo{background:linear-gradient(100deg,#6354d9,#398dbd);background-clip:text;color:transparent;text-shadow:none}
+.bal{background:#fff;border:1px solid #d8def2;color:#3d4382;box-shadow:0 5px 18px #5268a51a}
+.notice{background:#fff;border:1px solid #dce4f5;color:#66728f;box-shadow:0 5px 18px #5268a510}
+h1{color:#202a46}
+.sub{color:#71809f}
+.page.active>h1:after{background:linear-gradient(90deg,#8c79ef,#54c4df);box-shadow:none}
+.card,.panel{
+ background:linear-gradient(145deg,#fff,#f8faff);
+ border:1px solid #dce5f5;border-radius:19px;
+ box-shadow:0 9px 25px #536b9b15,inset 0 1px #fff;
+}
+.card:before{background:linear-gradient(90deg,transparent,#9b8bf5,#70cde1,transparent)}
+.art{background:linear-gradient(145deg,#e6e3ff,#dff4ff);filter:none;color:#6255a8}
+h3{color:#273454}
+.muted,small{color:#71809f}
+.price{color:#4b7eae}
+button{
+ background:linear-gradient(105deg,#8173ec,#64b8d5);
+ border:1px solid #8d9be9;color:#fff;
+ box-shadow:0 6px 15px #7586d52b,inset 0 1px #ffffff80;
+}
+button.secondary{background:#eef2ff;color:#4d5b88;border:1px solid #d4def4;box-shadow:none}
+button.gold{background:linear-gradient(100deg,#ffe4a1,#ffc5a7);color:#63451d;border:0}
+.panel .row{border-color:#e5eaf5;color:#394765}
+.tag{background:#eef0ff;color:#6658bd;border:1px solid #dcd8ff}
+.nav{background:#ffffffed;border-top:1px solid #dce4f5;box-shadow:0 -6px 22px #536b9b18}
+.nav button{color:#7b86a1}
+.nav button.active{color:#4e4b9a;background:#eeefff;box-shadow:inset 0 0 0 1px #d8d7ff}
+.hero3{background:radial-gradient(ellipse at 85% 35%,#d9d2ff 0,transparent 44%),radial-gradient(ellipse at 12% 100%,#d5f4f1 0,transparent 45%),linear-gradient(115deg,#fff,#f1f4ff 65%,#effaff)!important;border-color:#d7def5!important}
+.hero3:after{background:#9b8cf522}
+.track{background:#f0f3ff;border-color:#cbd6ee}
+.track:before{background:linear-gradient(90deg,#f0f3ff,transparent)}
+.track:after{background:#4cb8d2;box-shadow:0 0 10px #4cb8d2}
+.tile{background:linear-gradient(145deg,#fff,#eaf0ff);border-color:#d2dcf1;color:#354568;box-shadow:0 3px 8px #526b9b12}
+.result{color:#5362a0}
+.upgrade-stage{background:linear-gradient(145deg,#f0eaff,#e5f7ff);border-color:#d6def2}
+.upgrade-icon{filter:none}
+.item{background:#f3f6ff;border-color:#dce4f5;color:#2f3c5c}
+input{background:#fff;color:#263451;border-color:#d5def1}
+.wheel{border-color:#d7def2;box-shadow:0 8px 24px #6678bd30,inset 0 0 18px #fff5}
+.collection-summary{background:linear-gradient(120deg,#f1f2ff,#eaf8ff)}
+#inventoryPage .item{background:linear-gradient(110deg,#f4f5ff,#eff8ff);border-color:#dce4f5}
+#caseDetail .panel{background:#fff}
+.reaction-button{width:auto;padding:8px 12px;border-radius:20px;background:#fff;color:#6456b8;border:1px solid #dedafa;box-shadow:0 3px 10px #596a9b14;font-size:12px}
+.reaction-button.is-liked{background:#fff0f3;color:#d34e78;border-color:#ffc7d6}
+@media(max-width:380px){.app{padding-left:10px;padding-right:10px}}
+
+
+/* ===== GIFTORA x STARCASE visual direction ===== */
+:root{--bg:#100d2c;--panel:#21183e;--line:#55427e;--purple:#377dff;--cyan:#59d9ff;--muted:#c0b5dc;--gold:#ffe08b}
+html,body{min-height:100%;background:#100d2c}
+body{
+ color:#fff;
+ background:
+  radial-gradient(ellipse at 50% 12%,#39236c 0,transparent 42%),
+  linear-gradient(180deg,#100d2b 0%,#281b58 34%,#e35b6c 59%,#201b4b 83%,#090d1d 100%);
+ background-attachment:fixed;
+}
+body:before{
+ opacity:.22;background-image:
+ radial-gradient(ellipse at 12% 22%,#050817 0 2%,transparent 2.5%),
+ radial-gradient(ellipse at 89% 18%,#050817 0 2%,transparent 2.5%),
+ linear-gradient(180deg,transparent 0 55%,#ff9c8a20 70%,transparent 100%);
+ background-size:100% 100%;
+}
+body:after{
+ z-index:0;opacity:.72;filter:none;height:32vh;
+ background:
+  linear-gradient(180deg,transparent,#090d1d 98%),
+  repeating-linear-gradient(90deg,transparent 0 4%,#172047 4.2% 7.2%,transparent 7.4% 10%),
+  linear-gradient(0deg,#111c3c,#3b3269);
+}
+.app{z-index:1;max-width:590px;padding:10px 13px 116px}
+.top{margin:0 0 12px;padding:10px 2px;gap:12px}
+.logo{font-size:26px;letter-spacing:1.4px;background:linear-gradient(90deg,#fff 0%,#77dfff 55%,#ff9ed5 100%);background-clip:text;color:transparent}
+.bal{border:1px solid #657ac0;background:#202744e8;border-radius:28px;color:white;box-shadow:0 7px 22px #070a2870;padding:10px 15px;white-space:nowrap}
+.notice{background:#17172ebf;border:1px solid #74629b;color:#d9d1ef;border-radius:12px;font-size:9px}
+h1{font-size:25px;color:white}
+.sub{color:#e2c8e0}
+.page.active>h1:after{background:linear-gradient(90deg,#ff8cae,#54c9ff);box-shadow:0 0 16px #ff80bf66}
+#casesIntro{
+ border:0!important;border-radius:20px!important;padding:18px!important;margin:8px 0 16px!important;
+ background:linear-gradient(110deg,#1c2b60,#39215f 55%,#6b315f)!important;
+ box-shadow:0 12px 30px #090b2d88,inset 0 1px #ffffff35!important;
+ min-height:122px;
+}
+.hero-kicker{font-size:10px;letter-spacing:2px;font-weight:1000;color:#9deaff}
+.hero-title{font-size:23px;line-height:1.08;font-weight:1000;margin:8px 0 6px;letter-spacing:1px}
+.hero-title span{color:#72caff;text-shadow:0 0 16px #3d8dff88}
+.hero-sub{font-size:10px;color:#e1d6f5}
+.hero-gem{position:absolute;right:22px;top:24px;font-size:68px;color:#69bfff;text-shadow:0 0 22px #6b8cff;transform:rotate(-12deg)}
+.grid{gap:12px}
+.card.case{
+ padding:9px 9px 12px;border-radius:22px;text-align:center;
+ background:linear-gradient(155deg,#222e68ed,#171a3df2 72%);border:1px solid #6179bd;
+ box-shadow:0 12px 25px #05091e99,inset 0 1px #ffffff25;
+}
+.case-label{display:inline-block;position:relative;z-index:2;font-size:8px;letter-spacing:1.3px;font-weight:1000;color:#b8eaff;background:#263d78;border:1px solid #597bd0;border-radius:20px;padding:5px 8px}
+.case-art{height:148px!important;margin:6px 0 4px!important;border-radius:16px!important;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 72%,#4c8cff99,transparent 60%),linear-gradient(145deg,#253e83,#161d48)!important;display:grid;place-items:center}
+.case-adult .case-art{background:radial-gradient(ellipse at 50% 72%,#fa507a99,transparent 60%),linear-gradient(145deg,#792a52,#28183e)!important}
+.case-pet .case-art{background:radial-gradient(ellipse at 50% 72%,#ffbd4d99,transparent 60%),linear-gradient(145deg,#925024,#351c3b)!important}
+.case-classic .case-art{background:radial-gradient(ellipse at 50% 72%,#49d5ef88,transparent 60%),linear-gradient(145deg,#245b85,#182248)!important}
+.chest-glow{position:absolute;width:125px;height:90px;border-radius:50%;background:#70d9ff66;filter:blur(24px);bottom:8px}
+.chest{position:relative;z-index:1;font-size:83px;line-height:1;filter:drop-shadow(0 10px 7px #050817aa);transform:translateY(4px)}
+.case-adult .chest{filter:drop-shadow(0 10px 7px #180515aa)}
+.spark{position:absolute;z-index:2;color:#fff4a7;font-size:25px;text-shadow:0 0 12px #fff}
+.s1{left:13px;top:18px}.s2{right:15px;top:34px;color:#8eeaff}
+.card h3{font-size:13px;letter-spacing:.4px;color:#fff;margin:7px 0 2px}
+.card .price{color:#c8eaff;font-size:14px;margin:7px 0 9px}
+.card button{padding:11px 8px;border-radius:12px;background:linear-gradient(100deg,#1765f5,#398dfb);border:1px solid #83b8ff;box-shadow:0 6px 16px #1265ff55;font-size:12px}
+.panel{background:linear-gradient(145deg,#1c2348ed,#171a37f2);border:1px solid #4b5e9a;box-shadow:0 10px 25px #05091e66}
+.row{border-color:#39466f;color:#f1efff}
+.tag{background:#344a85;color:#e4edff;border-color:#6b87c7}
+.nav{background:#0b0e1df2;border:1px solid #30395b;border-radius:26px 26px 0 0;box-shadow:0 -8px 28px #050817bb;padding:9px max(7px,calc((100vw - 550px)/2)) calc(9px + env(safe-area-inset-bottom))}
+.nav button{color:#7f89aa}
+.nav button.active{color:#65baff;background:transparent;box-shadow:none;text-shadow:0 0 12px #4d9eff}
+#caseDetail{background:linear-gradient(145deg,#202b5a,#171936)}
+.case-detail-art{font-size:100px;text-shadow:0 10px 22px #050817}
+#detailOpenButton{background:linear-gradient(100deg,#1264ff,#328eff);border-radius:40px;padding:17px;font-size:16px;letter-spacing:1.5px}
+.track{background:#0e1530;border-color:#5c76bd}
+.tile{background:linear-gradient(145deg,#293e7a,#171f42);border-color:#526da9}
+.item{background:#1d2b55;border-color:#5069a4}
+input{background:#111a38;color:#fff}
+@media(max-width:380px){.case-art{height:128px!important}.chest{font-size:72px}.case-label{font-size:7px}.card.case{padding:8px}}
+
+</style></head>
+<body><main class="app">
+<header class="top"><div class="logo">GIFTORA</div><div class="bal">💎 <span id="coins">100000</span> FC</div></header>
+<div class="notice">ДЕМО-ПРОТОТИП. Все монеты и предметы виртуальные. Платежи, настоящие NFT/подарки, проверка Telegram Premium и рефералов пока НЕ подключены. Результаты локальные и не являются денежными призами.</div>
+
+<section id="cases" class="page active">
+<h1>Кейсы</h1><p class="sub">Выбирай кейс и забирай свой дроп</p>
+<div class="panel hero3" id="casesIntro">
+ <div class="hero-kicker">GIFTORA • NFT CASES</div>
+ <div class="hero-title">ОТКРОЙ СВОЙ<br><span>РЕДКИЙ ПОДАРОК</span></div>
+ <div class="hero-sub">Коллекционные кейсы • Яркие дропы • Твоя коллекция</div>
+ <div class="hero-gem">✦</div>
+</div>
+<div class="grid" id="caseGrid"></div>
+<div class="panel" id="oddsPanel"><b>Шансы выпадения</b><div class="row"><span>⚪ Обычный</span><b>70%</b></div><div class="row"><span>🔷 Редкий</span><b>25%</b></div><div class="row"><span>🟣 Легендарный</span><b>5%</b></div><small>Одинаковые демонстрационные шансы для всех кейсов.</small></div>
+<div class="panel" id="rouletteBox" style="display:none"><b>Рулетка</b><div class="track"><div class="reel" id="reel"></div></div><div class="result" id="caseResult">Готово к открытию</div></div>
+<div id="caseDetail" class="panel" style="display:none">
+ <button class="secondary" onclick="backToCases()">← Назад к кейсам</button>
+ <div class="case-detail-art" id="detailArt">🎁</div>
+ <h2 id="detailName" style="text-align:center;margin:6px 0">Кейс</h2>
+ <p class="muted" id="detailDesc" style="text-align:center">Содержимое кейса</p>
+ <div class="price" id="detailPrice" style="text-align:center;font-size:17px">100 FC</div>
+ <div class="panel" style="margin:12px 0">
+  <b>Возможные награды</b>
+  <div class="row"><span>🌹 Rose / 🧸 Teddy Bear</span><b>70%</b></div>
+  <div class="row"><span>💎 Diamond Gift / ⭐ Star Gift</span><b>25%</b></div>
+  <div class="row"><span>🏆 Golden Trophy / 👑 Galaxy Crown</span><b>5%</b></div>
+ </div>
+ <button id="detailOpenButton" onclick="openSelectedCase()">🎁 Открыть кейс</button>
+ <div class="result" id="detailHint">Награда появится после прокрутки рулетки</div>
+</div>
+</section>
+
+<section id="wheel" class="page"><h1>Колесо удачи</h1><p class="sub">Демо-вращение за FC</p><div class="panel"><div class="wheel" id="wheelDisc">🎡</div><button onclick="spinWheel()">Крутить за 50 FC</button><div class="result" id="wheelResult"></div></div><div class="panel"><b>Призы и шансы</b><div class="row"><span>10 FC</span><b>50%</b></div><div class="row"><span>25 FC</span><b>30%</b></div><div class="row"><span>Обычный предмет</span><b>15%</b></div><div class="row"><span>Редкий предмет</span><b>4.9%</b></div><div class="row"><span>Легендарный предмет</span><b>0.1%</b></div></div></section>
+
+<section id="upgrade" class="page"><h1>Апгрейд</h1><p class="sub">Попробуй улучшить предмет — только демо-механика</p><div class="panel"><div id="upgradeItem" class="empty">Добавь предмет в инвентарь, чтобы начать</div><div class="upgrade-stage" id="upgradeStage"><div class="upgrade-icon" id="upgradeIcon">⚡</div></div><button id="upgradeButton" onclick="upgrade()">Улучшить предмет за 30 FC</button><div class="result" id="upgradeResult"></div></div><small>В полноценной версии вероятность и правила апгрейда будут показаны до подтверждения.</small></section>
+
+<section id="craft" class="page"><h1>Крафт</h1><p class="sub">Объедини три обычных предмета</p><div class="panel"><div id="craftCount">Обычных предметов: 0 / 3</div><button onclick="craft()">Создать редкий предмет</button><div class="result" id="craftResult"></div></div><div class="panel"><b>Рецепт</b><div class="row"><span>🌹 Rose × 3 или 🧸 Teddy Bear × 3</span><b>→</b></div><div class="row"><span>🔷 Редкий предмет</span><b>1 шт.</b></div></div></section>
+
+<section id="inventoryPage" class="page">
+<h1>Моя коллекция</h1><p class="sub">Все твои выигрыши в одном месте</p>
+<div class="panel collection-summary"><div class="row"><span>Всего предметов</span><b id="collectionTotal">0</b></div><div class="row"><span>Легендарные</span><b id="legendaryTotal">0</b></div><div class="row"><span>Редкие</span><b id="rareTotal">0</b></div></div>
+<div class="sortbar"><button class="secondary" onclick="sortInventory('all')">Все</button><button class="secondary" onclick="sortInventory('Легендарный')">Легендарные</button><button class="secondary" onclick="sortInventory('Редкий')">Редкие</button><button class="secondary" onclick="sortInventory('Обычный')">Обычные</button></div>
+<div class="panel"><div id="inventory"></div></div>
+</section>
+
+<section id="more" class="page"><h1>GIFTORA Club</h1><p class="sub">Профиль, рефералы и бонусы</p>
+<div class="panel"><b>Твой профиль</b><div class="row"><span>Уровень</span><b id="level">1</b></div><div class="row"><span>Открыто кейсов</span><b id="opened">0</b></div><div class="row"><span>Предметов</span><b id="inventoryCount">0</b></div><div class="row"><span>Баланс</span><b id="profileCoins">100000 FC</b></div></div>
+<div class="panel"><b>Реферальная система</b><p class="muted">Демо-ссылка. В настоящей версии бот будет проверять новых пользователей и условия участия.</p><input id="refLink" readonly value="https://t.me/GiftoraAppBot?start=demo123"><button class="secondary" onclick="copyRef()">Скопировать ссылку</button><div class="row"><span>Приглашено (демо)</span><b id="refCount">0 / 10</b></div><button onclick="demoReferral()">Добавить тестового реферала</button><div class="muted" style="margin-top:8px">Награда за 10 подходящих рефералов: недорогой коллекционный NFT (пока макет). Premium / уровень профиля / NFT будут проверяться только через Telegram и сервер.</div></div>
+<div class="panel"><b>Бонусы за пополнение</b><p class="muted">Макет уровней бонуса. Оплата отключена.</p><div class="row"><span>Демо-пополнение 100</span><b>+1 бонусный кейс</b></div><div class="row"><span>Демо-пополнение 500</span><b>+3 бонусных кейса</b></div><button class="secondary" onclick="alert('Платежи пока не подключены. Это только экран будущей функции.')">Посмотреть бонусы</button></div>
+</section>
+</main>
+<nav class="nav"><button class="active" onclick="page('cases',this)">🎁<br>Кейсы</button><button onclick="page('inventoryPage',this)">💎<br>Коллекция</button><button onclick="page('wheel',this)">🎡<br>Колесо</button><button onclick="page('upgrade',this)">⚡<br>Апгрейд</button><button onclick="page('more',this)">👤<br>Профиль</button></nav>
+<script>
+const caseData=[
+ ['KARABAS','🧰',669,'nft','Коллекционный кейс с редкими цифровыми подарками'],
+ ['РАБОТЯГИН 18+','🎭',669,'adult','Ироничная коллекция персонажей и аксессуаров'],
+ ['PUPIK','🐹',669,'pet','Милые персонажи, игрушки и сюрпризы'],
+ ['STAR DROP','⭐',250,'classic','Классические подарки и звёздные предметы'],
+ ['DIAMOND','💎',500,'classic','Редкие кристаллы и драгоценные подарки'],
+ ['MYSTERY','🎁',350,'classic','Секретный набор случайных наград']
+];
+const prizes=[
+ {n:'Rose',e:'🌹',r:'Обычный',t:70},{n:'Teddy Bear',e:'🧸',r:'Обычный',t:70},
+ {n:'Diamond Gift',e:'💎',r:'Редкий',t:25},{n:'Star Gift',e:'⭐',r:'Редкий',t:25},
+ {n:'Golden Trophy',e:'🏆',r:'Легендарный',t:5},{n:'Galaxy Crown',e:'👑',r:'Легендарный',t:5},
+ {n:'Karabas Box NFT',e:'🧰',r:'Легендарный',t:5},{n:'Neon Mask NFT',e:'🎭',r:'Редкий',t:25},
+ {n:'Pupik Buddy NFT',e:'🐹',r:'Легендарный',t:5},{n:'Turbo Car NFT',e:'🏎️',r:'Редкий',t:25},
+ {n:'Worker Helmet NFT',e:'🪖',r:'Редкий',t:25},{n:'Golden Pupik NFT',e:'🐹',r:'Легендарный',t:5}
+];
+const themedDrops={
+ nft:[{n:'Karabas Sticker',e:'🎟️',r:'Обычный'},{n:'Karabas Cap',e:'🧢',r:'Обычный'},{n:'Neon Mask NFT',e:'🎭',r:'Редкий'},{n:'Turbo Car NFT',e:'🏎️',r:'Редкий'},{n:'Karabas Box NFT',e:'🧰',r:'Легендарный'}],
+ adult:[{n:'Worker Badge',e:'🪪',r:'Обычный'},{n:'Coffee Break',e:'☕',r:'Обычный'},{n:'Worker Helmet NFT',e:'🪖',r:'Редкий'},{n:'Night Shift NFT',e:'🌃',r:'Редкий'},{n:'Boss Trophy NFT',e:'🏆',r:'Легендарный'}],
+ pet:[{n:'Pupik Toy',e:'🧸',r:'Обычный'},{n:'Tiny Bone',e:'🦴',r:'Обычный'},{n:'Pupik Collar NFT',e:'🦴',r:'Редкий'},{n:'Pupik Buddy NFT',e:'🐹',r:'Легендарный'},{n:'Golden Pupik NFT',e:'🐹',r:'Легендарный'}]
+};
+let coins=+(localStorage.giftoraCoins||100000),inv=JSON.parse(localStorage.giftoraInv||'[]'),opened=+(localStorage.giftoraOpened||0),refs=+(localStorage.giftoraRefs||0),busy=false,inventoryFilter='all';
+function save(){localStorage.giftoraCoins=coins;localStorage.giftoraInv=JSON.stringify(inv);localStorage.giftoraOpened=opened;localStorage.giftoraRefs=refs;render()}
+function render(){
+ document.getElementById('coins').textContent=coins;
+ document.getElementById('profileCoins').textContent=coins+' FC';
+ document.getElementById('opened').textContent=opened;
+ document.getElementById('inventoryCount').textContent=inv.length;
+ document.getElementById('collectionTotal').textContent=inv.length;
+ document.getElementById('legendaryTotal').textContent=inv.filter(p=>p.r==='Легендарный').length;
+ document.getElementById('rareTotal').textContent=inv.filter(p=>p.r==='Редкий').length;
+ document.getElementById('level').textContent=1+Math.floor(opened/10);
+ document.getElementById('refCount').textContent=refs+' / 10';
+ const rarityOrder={'Легендарный':0,'Редкий':1,'Обычный':2};
+ let shown=inv.slice();
+ if(inventoryFilter!=='all') shown=shown.filter(p=>p.r===inventoryFilter);
+ shown.sort((a,b)=>(rarityOrder[a.r]??9)-(rarityOrder[b.r]??9));
+ document.getElementById('inventory').innerHTML=shown.length?shown.map(p=>`<div class="item"><span><span class="collection-emoji">${p.e}</span> <b>${p.n}</b><br><small class="rarity-${p.r==='Легендарный'?'legendary':p.r==='Редкий'?'rare':'common'}">${p.r}</small></span></div>`).join(''):'<div class="empty">Коллекция пока пуста. Открой первый кейс — выигрыш появится здесь.</div>';
+ document.getElementById('craftCount').textContent='Обычных предметов: '+inv.filter(x=>x.r==='Обычный').length+' / 3';
+ let first=inv.find(x=>x.r==='Обычный'||x.r==='Редкий');
+ document.getElementById('upgradeItem').textContent=first?first.e+' '+first.n+' — '+first.r:'Пока нет предмета для апгрейда';
+}
+function sortInventory(filter){inventoryFilter=filter;render()}
+let liked=localStorage.giftoraLiked==='1';
+let reactions=+(localStorage.giftoraReactions||0);
+function paintReaction(){
+ const b=document.getElementById('reactionButton');
+ if(!b)return;
+ b.classList.toggle('is-liked',liked);
+ b.innerHTML=(liked?'♥':'♡')+' Нравится <span id="reactionCount">'+reactions+'</span>';
+}
+function toggleReaction(){
+ if(liked){liked=false;reactions=Math.max(0,reactions-1);}
+ else{liked=true;reactions++;}
+ localStorage.giftoraLiked=liked?'1':'0';
+ localStorage.giftoraReactions=reactions;
+ paintReaction();
+}
+function page(id,b){const target=document.getElementById(id);if(!target)return;document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));target.classList.add('active');document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));if(b)b.classList.add('active');render()}
+function pick(caseIndex=selectedCase){
+ const kind=caseData[caseIndex]?.[3];
+ if(themedDrops[kind]){
+  const pool=themedDrops[kind],r=Math.random()*100;
+  if(r<5)return pool[pool.length-1];
+  if(r<30)return pool[2+Math.floor(Math.random()*Math.max(1,pool.length-3))];
+  return pool[Math.floor(Math.random()*2)];
+ }
+ let x=Math.random()*100;if(x<5)return prizes[4+Math.floor(Math.random()*2)];if(x<30)return prizes[2+Math.floor(Math.random()*2)];return prizes[Math.floor(Math.random()*2)];
+}
+let selectedCase=0;
+function enterCase(i){
+ selectedCase=i;
+ document.getElementById('caseGrid').style.display='none';
+ document.getElementById('casesIntro').style.display='none';document.getElementById('oddsPanel').style.display='none';
+ document.getElementById('rouletteBox').style.display='none';
+ document.getElementById('caseDetail').style.display='block';
+ document.getElementById('detailArt').textContent=caseData[i][1];
+ document.getElementById('detailName').textContent=caseData[i][0];
+ document.getElementById('detailDesc').textContent=caseData[i][4]||'Открой кейс и узнай, какой подарок выпадет тебе';
+ document.getElementById('detailPrice').textContent=caseData[i][2]+' FC';
+ document.getElementById('detailHint').textContent='Награда появится после прокрутки рулетки';
+}
+function backToCases(){
+ document.getElementById('caseDetail').style.display='none';
+ document.getElementById('rouletteBox').style.display='none';
+ document.getElementById('caseGrid').style.display='grid';
+ document.getElementById('casesIntro').style.display='block';document.getElementById('oddsPanel').style.display='block';
+}
+function openSelectedCase(){openCase(selectedCase)}
+function openCase(i){
+ if(busy)return;
+ const price=caseData[i][2];
+ if(coins<price){alert('Не хватает FC');return;}
+ const box=document.getElementById('rouletteBox'),track=box.querySelector('.track'),reel=document.getElementById('reel'),res=document.getElementById('caseResult');
+ const openBtn=document.getElementById('detailOpenButton');
+ coins-=price;busy=true;save();box.style.display='block';openBtn.disabled=true;
+ document.getElementById('detailHint').textContent='Удачи! Кейс открывается...';
+ track.classList.add('spinning');reel.classList.remove('spinning');reel.style.transition='none';reel.style.transform='translate3d(0,0,0)';reel.innerHTML='';res.textContent='Крутим рулетку...';
+ const win=pick(i),winnerIndex=22;
+ const seq=Array.from({length:30},()=>prizes[Math.floor(Math.random()*prizes.length)]);seq[winnerIndex]=win;
+ seq.forEach(p=>{const d=document.createElement('div');d.className='tile';d.innerHTML=`${p.e}<small>${p.n}</small>`;reel.appendChild(d);});
+ requestAnimationFrame(()=>{
+   const tile=reel.children[winnerIndex];
+   const target=tile.offsetLeft+tile.offsetWidth/2-track.clientWidth/2;
+   reel.style.transition='transform 4.1s cubic-bezier(.08,.72,.12,1)';
+   requestAnimationFrame(()=>{reel.style.transform=`translate3d(-${Math.max(0,target)}px,0,0)`;});
+ });
+ let finished=false;
+ const finish=()=>{if(finished)return;finished=true;inv.push(win);opened++;busy=false;track.classList.remove('spinning');res.textContent='🎉 Выпало: '+win.e+' '+win.n+' — '+win.r;document.getElementById('detailHint').textContent='Твой приз: '+win.e+' '+win.n;openBtn.disabled=false;save();};
+ reel.addEventListener('transitionend',finish,{once:true});setTimeout(finish,4700);
+}
+
+function spinWheel(){if(busy)return;if(coins<50){alert('Не хватает FC');return}coins-=50;busy=true;save();let r=Math.random()*100,txt;if(r<50){coins+=10;txt='10 FC'}else if(r<80){coins+=25;txt='25 FC'}else if(r<95){let p=prizes[Math.floor(Math.random()*2)];inv.push(p);txt=p.e+' '+p.n}else if(r<99.9){let p=prizes[2+Math.floor(Math.random()*2)];inv.push(p);txt=p.e+' '+p.n}else{let p=prizes[4+Math.floor(Math.random()*2)];inv.push(p);txt=p.e+' '+p.n}let d=document.getElementById('wheelDisc');d.style.transform='rotate(1440deg)';setTimeout(()=>{d.style.transform='rotate(0deg)';document.getElementById('wheelResult').textContent='Результат: '+txt;busy=false;save()},3100)}
+function upgrade(){
+ if(busy)return;
+ let idx=inv.findIndex(x=>x.r==='Обычный'||x.r==='Редкий');
+ if(idx<0){document.getElementById('upgradeResult').textContent='Нет предмета для апгрейда';return}
+ if(coins<30){alert('Не хватает FC');return}
+ let stage=document.getElementById('upgradeStage'),icon=document.getElementById('upgradeIcon'),button=document.getElementById('upgradeButton');
+ let old=inv[idx],chance=old.r==='Обычный'?25:5,success=Math.random()*100<chance;
+ let prize=success?prizes[2+Math.floor(Math.random()*2)]:null;
+ coins-=30;busy=true;button.disabled=true;icon.textContent=old.e;stage.classList.add('animating');
+ document.getElementById('upgradeResult').textContent='⚡ Улучшаем предмет...';
+ save();
+ setTimeout(()=>{
+   stage.classList.remove('animating');
+   if(success){inv[idx]=prize;icon.textContent=prize.e;document.getElementById('upgradeResult').textContent='✨ Успех! Получен '+prize.e+' '+prize.n}
+   else{inv.splice(idx,1);icon.textContent='💨';document.getElementById('upgradeResult').textContent='Неудача: предмет сгорел в демо-режиме'}
+   busy=false;button.disabled=false;save();
+ },1700);
+}
+function craft(){let inds=[];inv.forEach((p,i)=>{if(p.r==='Обычный'&&inds.length<3)inds.push(i)});if(inds.length<3){document.getElementById('craftResult').textContent='Нужно 3 обычных предмета';return}for(let i=inds.length-1;i>=0;i--)inv.splice(inds[i],1);let p=prizes[2+Math.floor(Math.random()*2)];inv.push(p);document.getElementById('craftResult').textContent='Создано: '+p.e+' '+p.n;save()}
+function demoReferral(){refs++;if(refs===10)alert('Демо: условия выполнены. В реальной версии нужно проверить Premium / уровень / NFT на сервере.');save()}
+function copyRef(){let x=document.getElementById('refLink');x.select();try{document.execCommand('copy');alert('Ссылка скопирована')}catch(e){alert(x.value)}}
+caseData.forEach((c,i)=>{let d=document.createElement('div');d.className='card case case-'+(c[3]||'classic');d.innerHTML=`<div class="case-label">${c[3]==='classic'?'GIFTORA DROP':'NFT COLLECTION'}</div><div class="art case-art"><div class="chest-glow"></div><div class="chest">${c[1]}</div><div class="spark s1">✦</div><div class="spark s2">✧</div></div><h3>${c[0]}</h3><div class="price">★ ${c[2]} FC</div><button onclick="enterCase(${i})">Открыть кейс</button>`;document.getElementById('caseGrid').appendChild(d)});render();paintReaction();
+</script></body></html>
